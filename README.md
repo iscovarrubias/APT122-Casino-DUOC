@@ -60,7 +60,7 @@ Las ventas simuladas quedan marcadas como `simulado` en la base de datos y la pr
 
 **Fase 1, definición del proyecto APT:** cerrada. Incluyó el levantamiento, la especificación de requerimientos, el documento de alcance y el backlog de historias de usuario.
 
-**Fase 2, diseño y desarrollo:** el sistema está publicado y funcionando de punta a punta. Cada sprint se refleja en una migración de la base de datos:
+**Fase 2, diseño y desarrollo:** cerrada. El sistema está publicado y funcionando de punta a punta tras 22 sprints. Cada sprint se refleja en una migración de la base de datos:
 
 | Sprint | Contenido |
 |---|---|
@@ -84,6 +84,21 @@ Las ventas simuladas quedan marcadas como `simulado` en la base de datos y la pr
 | 21 | Variaciones de receta en la planificación |
 | 22 | Hora estimada de agotamiento para los estudiantes, avisos por correo del menú semanal y de los favoritos, y páginas de Términos y Privacidad |
 
+**Fase 3, cierre y presentación:** en curso. Incluye los documentos de cierre, la validación con usuarios y la presentación final ante la comisión.
+
+## Resultados del cierre (Fase 3)
+
+| Indicador | Resultado |
+|---|---|
+| Objetivos específicos | OE1 a OE6 cumplidos |
+| Avance del backlog | 231 de 231 puntos entregados en 22 sprints, con 12 cambios de alcance registrados y justificados |
+| Pruebas automatizadas | 708 pruebas aprobadas: 166 del backend, 372 del frontend y 170 de punta a punta en navegador |
+| Cobertura de código | 89,6 % de líneas en el backend y 92,9 % en el frontend |
+| Accesibilidad | WCAG 2.1 AA verificada con axe en las pantallas principales |
+| Validación con usuarios | Encuesta de cierre con 21 respuestas: usabilidad sobre 4,4 de 5, intención de uso 9,1 de 10 y NPS +76, sin detractores. 19 de 21 personas habían llegado al casino sin encontrar lo que querían |
+
+El detalle está en el [acta de cierre](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/01_Acta_Cierre_Aceptacion_Casino_DUOC.docx), el [informe de resultados de pruebas](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/02_Informe_Resultados_Pruebas_Casino_DUOC.docx) y el [informe de validación con usuarios](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/06_Informe_Validacion_Usuarios_Casino_DUOC.docx).
+
 ## Tecnologías
 
 | Capa | Herramientas |
@@ -92,7 +107,7 @@ Las ventas simuladas quedan marcadas como `simulado` en la base de datos y la pr
 | Backend | Node.js 20+ y Express 5, API REST con eventos en tiempo real (SSE) |
 | Base de datos | PostgreSQL 14+, elegido por el historial de menús y las relaciones muchos a muchos entre preparaciones e ingredientes |
 | Autenticación | JWT, contraseña para el personal y Microsoft Entra ID (OIDC con PKCE) para los estudiantes |
-| Calidad | Más de 700 pruebas con `node:test`, Vitest y Playwright (unitarias, integración, seguridad, robustez, carga de hora punta, contrato entre frontend y backend, de punta a punta en navegador para cada funcionalidad y rol, y accesibilidad WCAG 2.1 AA con axe), 89 % de cobertura en el backend y 93 % en el frontend, oxlint, Prettier, Dependabot, CodeQL e integración continua con GitHub Actions |
+| Calidad | 708 pruebas con `node:test`, Vitest y Playwright (unitarias, integración, seguridad, robustez, carga de hora punta, contrato entre frontend y backend, de punta a punta en navegador para cada funcionalidad y rol, y accesibilidad WCAG 2.1 AA con axe), 89 % de cobertura en el backend y 93 % en el frontend, oxlint, Prettier, Dependabot, CodeQL e integración continua con GitHub Actions |
 | Despliegue | Render (frontend y backend) y Neon (PostgreSQL), también se puede levantar con Docker Compose |
 
 ## Metodología
@@ -125,9 +140,18 @@ APT122-Casino-DUOC/
 │   ├── Evidencias Individuales/      Diarios de reflexión y autoevaluaciones
 │   └── Evidencias Proyecto/
 │       ├── Evidencias de documentación/   Arquitectura, modelo ER, plan de pruebas, UML y backlog
-│       └── Evidencias de sistema/
-│           ├── Aplicacion/           Código del sistema (backend, frontend y documentación técnica)
-│           └── Base de datos/        Modelo inicial y esquema de la base de datos
+│       │   ├── Diagramas UML/        Diagramas en imagen
+│       │   └── Manuales/             Manual técnico, manuales de usuario por rol y videos
+│       ├── Evidencias de sistema/
+│       │   ├── Aplicacion/           Código del sistema (backend, frontend y documentación técnica)
+│       │   └── Base de datos/        Modelo inicial y esquema de la base de datos
+│       └── Presentación Proyecto/    Videos del recorrido guiado y del anuncio a estudiantes
+├── FASE 3/
+│   ├── Evidencias Grupales/          Guía de la presentación y pauta de evaluación
+│   ├── Evidencias Individuales/      Diarios de reflexión y autoevaluaciones
+│   └── Evidencias Proyecto/
+│       ├── Evidencias de documentación/   Acta de cierre, pruebas, trazabilidad, métricas, sprint review y validación
+│       └── Presentación Proyecto/    Presentación final
 └── README.md
 ```
 
@@ -157,3 +181,17 @@ La instalación, las pruebas y el despliegue se explican en el README de la apli
 | [Actas de retrospectiva](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/04_Actas_Retrospectiva_Sprints.docx) | Retrospectivas de cada sprint |
 | [Definition of Done](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/05_Definition_of_Done.docx) | Criterios para dar por terminada una historia |
 | [Product Vision](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/09_Product_Vision.docx) | Visión del producto |
+| [Manuales de usuario y manual técnico](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/Docs) | Un manual por rol (estudiante, personal del casino y caja, nutricionista y administrador) y el manual técnico |
+| [Videos de los manuales](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/V%C3%ADdeos) | Recorridos en video de cada módulo |
+
+### Documentos de cierre (Fase 3)
+
+| Documento | Contenido |
+|---|---|
+| [Acta de cierre y aceptación](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/01_Acta_Cierre_Aceptacion_Casino_DUOC.docx) | Estado final de los objetivos, entregables, criterios de aceptación y pendientes |
+| [Informe de resultados de pruebas](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/02_Informe_Resultados_Pruebas_Casino_DUOC.docx) | Resultados de las 708 pruebas, cobertura, accesibilidad e incidencias |
+| [Matriz de trazabilidad](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/03_Matriz_Trazabilidad_Casino_DUOC.docx) | Relación entre objetivos, requisitos, historias, código y pruebas |
+| [Métricas del proyecto](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/04_Metricas_Proyecto_Casino_DUOC.docx) | Velocidad, burnup, cambios de alcance y calidad |
+| [Actas de sprint review](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/05_Actas_Sprint_Review_Casino_DUOC.docx) | Revisión del incremento de cada sprint |
+| [Informe de validación con usuarios](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/06_Informe_Validacion_Usuarios_Casino_DUOC.docx) | Encuesta de cierre con 21 respuestas |
+| [Presentación final](./FASE%203/Evidencias%20Proyecto/Presentaci%C3%B3n%20Proyecto/Presentacion_Final_APT122.pptx) | Presentación ante la comisión |
