@@ -70,7 +70,7 @@ Aplicacion/
 ├── frontend/            Aplicación web en React
 ├── e2e/                 Pruebas de punta a punta con Playwright
 ├── docs/                Referencia de la API y guía del login con Microsoft
-├── .env.ejemplo         Variables para Docker Compose
+├── .env.example         Variables para Docker Compose
 └── docker-compose.yml   Levanta la base de datos, el backend y el frontend
 ```
 
@@ -91,7 +91,7 @@ Cuando se agrega una migración nueva hay que aplicarla en Neon antes de publica
 Requisito: Docker Desktop, o Docker Engine con Compose.
 
 ```bash
-cp .env.ejemplo .env          # cambia JWT_SECRET y POSTGRES_PASSWORD
+cp .env.example .env          # cambia JWT_SECRET y POSTGRES_PASSWORD
 docker compose up --build
 ```
 
@@ -119,7 +119,7 @@ createdb casino_duoc
 # 2. Backend
 cd backend
 npm install
-cp .env.ejemplo .env        # completa DATABASE_URL y JWT_SECRET
+cp .env.example .env        # completa DATABASE_URL y JWT_SECRET
 npm run migrar              # crea el esquema y aplica las migraciones pendientes
 npm run seed                # usuarios de prueba
 psql "$DATABASE_URL" -f database/seed_demo.sql

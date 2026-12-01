@@ -73,7 +73,7 @@ Cada sprint corresponde a una migración en `database/` (desde la 3, las dos pri
 
 ```bash
 npm install
-cp .env.ejemplo .env      # completa DATABASE_URL y JWT_SECRET (ver la tabla de variables)
+cp .env.example .env      # completa DATABASE_URL y JWT_SECRET (ver la tabla de variables)
 
 createdb casino_duoc
 npm run migrar            # crea el esquema y aplica las migraciones pendientes

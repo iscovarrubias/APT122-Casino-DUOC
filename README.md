@@ -112,7 +112,7 @@ El detalle está en el [acta de cierre](./FASE%203/Evidencias%20Proyecto/Evidenc
 
 ## Metodología
 
-Trabajamos con un enfoque ágil, usamos técnicas de Design Thinking para validar los requerimientos en la Fase 1 y sprints Scrum de dos semanas desde el diseño del modelo de datos en la Fase 2. Descartamos las metodologías tradicional y RUP porque ambas exigen requerimientos cerrados antes de diseñar, y al comienzo el proyecto todavía no los tenía, sobre todo por la incertidumbre sobre el acceso a los datos del concesionario.
+Trabajamos con un enfoque ágil, usamos técnicas de Design Thinking para validar los requerimientos en la Fase 1 y Scrum adaptado a dos personas en la Fase 2: los tres primeros sprints duraron dos semanas y, desde el Sprint 4, de 3 a 5 días, con 22 sprints en total. Descartamos las metodologías tradicional y RUP porque ambas exigen requerimientos cerrados antes de diseñar, y al comienzo el proyecto todavía no los tenía, sobre todo por la incertidumbre sobre el acceso a los datos del concesionario.
 
 ## Arquitectura
 
@@ -124,6 +124,97 @@ La aplicación está organizada en capas:
 - **Seguridad:** JWT con control de acceso por rol en cada ruta del personal.
 
 El detalle de las capas, las decisiones de diseño y los diagramas están en el [documento de arquitectura](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/01_Documento_Arquitectura_Casino_DUOC.docx).
+
+## Ejecución local
+
+El código está en [`FASE 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion). Hay dos formas de levantarlo en un computador.
+
+### Opción A: con Docker (recomendada)
+
+Requisitos: Git y Docker Desktop (o Docker Engine con Compose).
+
+1. Clonar el repositorio y entrar a la carpeta de la aplicación:
+
+   ```bash
+   git clone https://github.com/iscovarrubias/APT122-Casino-DUOC.git
+   cd "APT122-Casino-DUOC/FASE 2/Evidencias Proyecto/Evidencias de sistema/Aplicacion"
+   ```
+
+2. Crear el archivo de variables a partir del ejemplo y cambiar `JWT_SECRET` y `POSTGRES_PASSWORD`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Construir y levantar la base de datos, el backend y el frontend. Las migraciones se aplican solas al arrancar:
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Cargar los usuarios y datos de demostración (solo la primera vez):
+
+   ```bash
+   docker compose exec backend npm run seed
+   docker compose exec -T db psql -U casino -d casino_duoc < backend/database/seed_demo.sql
+   docker compose exec backend npm run seed:ventas
+   ```
+
+5. Abrir la aplicación en http://localhost:8080. La API responde en http://localhost:3000/api/health.
+
+Para detenerla se usa `docker compose down` (los datos se conservan).
+
+### Opción B: sin Docker
+
+Requisitos: Git, Node.js 22 o superior y PostgreSQL 14 o superior.
+
+1. Clonar el repositorio (paso 1 de la opción A) y crear la base de datos:
+
+   ```bash
+   createdb casino_duoc
+   ```
+
+2. Instalar y configurar el backend. En `.env` se completan `DATABASE_URL` y `JWT_SECRET`:
+
+   ```bash
+   cd backend
+   npm install
+   cp .env.example .env
+   npm run migrar
+   npm run seed
+   psql "$DATABASE_URL" -f database/seed_demo.sql
+   npm run seed:ventas
+   npm start
+   ```
+
+   La API queda en http://localhost:3000.
+
+3. En otra terminal, instalar y levantar el frontend:
+
+   ```bash
+   cd frontend
+   npm install
+   cp .env.example .env
+   npm run dev
+   ```
+
+4. Abrir la aplicación en http://localhost:5173.
+
+Usuarios de prueba, con contraseña `Test1234`: `admin@duocuc.cl`, `personal@duocuc.cl` y `estudiante@duocuc.cl`. Son solo para desarrollo local. Las variables de cada parte están descritas en el [README de la aplicación](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/README.md) y en el [README del backend](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/README.md).
+
+## Pruebas
+
+El [Plan de Pruebas](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/03_Plan_de_Pruebas_Casino_DUOC.docx) define los tipos, casos y criterios. Las pruebas están en el código y corren en GitHub Actions en cada cambio:
+
+| Tipo | Dónde está | Cómo se ejecuta |
+|---|---|---|
+| Unitarias | [`backend/tests`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests) y pruebas de componentes en [`frontend/src`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/frontend/src) | `npm test` en `backend` y en `frontend` |
+| Integración (API con base de datos) | [`backend/tests/integracion`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests/integracion) | `npm run test:db` en `backend` |
+| Seguridad y robustez | [`seguridad.test.js`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests/seguridad.test.js), [`seguridad.bd.test.js`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests/bd/seguridad.bd.test.js) y [`robustez.bd.test.js`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests/bd/robustez.bd.test.js) | `npm test` y `npm run test:bd` en `backend` |
+| Rendimiento (carga de hora punta) | [`rendimiento.bd.test.js`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/backend/tests/bd/rendimiento.bd.test.js): 80 estudiantes consultando a la vez, con meta de 2 segundos | `npm run test:bd` en `backend` |
+| De punta a punta y accesibilidad | [`e2e`](./FASE%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicacion/e2e): Playwright en navegador real, con revisión WCAG 2.1 AA usando axe | `npx playwright test` en `e2e` |
+
+En total son 708 pruebas aprobadas (166 del backend, 372 del frontend y 170 de punta a punta).
 
 ## Estructura del repositorio
 
