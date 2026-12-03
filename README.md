@@ -114,6 +114,9 @@ El detalle está en el [acta de cierre](./FASE%203/Evidencias%20Proyecto/Evidenc
 
 Trabajamos con un enfoque ágil, usamos técnicas de Design Thinking para validar los requerimientos en la Fase 1 y Scrum adaptado a dos personas en la Fase 2: los tres primeros sprints duraron dos semanas y, desde el Sprint 4, de 3 a 5 días, con 22 sprints en total. Descartamos las metodologías tradicional y RUP porque ambas exigen requerimientos cerrados antes de diseñar, y al comienzo el proyecto todavía no los tenía, sobre todo por la incertidumbre sobre el acceso a los datos del concesionario.
 
+La gestión del proyecto (Product Backlog, sprints, tareas y su estado) se llevó en Notion:
+[Tablero del proyecto en Notion](https://iscovarrubias.notion.site/CASINOS-DUOC-UC-4256d8391b588044b985c4da29f753a9)
+
 ## Arquitectura
 
 La aplicación está organizada en capas:
