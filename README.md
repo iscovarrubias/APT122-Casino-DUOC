@@ -11,10 +11,47 @@ Plataforma web para el casino de la sede Valparaíso de DUOC UC, los estudiantes
 
 ## Equipo
 
-| Integrante | Usuario GitHub | Rol | Funciones principales |
+| Integrante | Usuario GitHub | Rol en el proyecto | Rol Scrum |
 |---|---|---|---|
-| **Isabella Covarrubias** | [@iscovarrubias](https://github.com/iscovarrubias) | Líder técnica y desarrolladora full-stack | Definió la arquitectura (Express + PostgreSQL + React) y el modelo de datos. Desarrolló la mayor parte del backend y el frontend: autenticación JWT y Microsoft Entra ID, control de acceso por rol, módulo de jornada y stock, predicción de demanda y tiempo real con SSE. Diseñó la identidad visual (tema claro/oscuro, componentes reutilizables). Coordinó el alcance del MVP y la priorización del backlog. |
-| **Diego Díaz** | [@diediazp](https://github.com/diediazp) | Analista de calidad, infraestructura y documentación | Revisó que lo implementado cumpliera los requisitos y el alcance definido. Desarrolló el diseño responsive (móvil, tablet y escritorio), los diagramas UML y los esquemas de base de datos, y apoyó el backend en el acceso con Microsoft Entra ID y en los últimos sprints. Mantuvo la documentación técnica y académica, y gestionó los entregables de cada fase en el repositorio. |
+| **Isabella Covarrubias** | [@iscovarrubias](https://github.com/iscovarrubias) | Líder técnica y desarrolladora full-stack | Product Owner y equipo de desarrollo |
+| **Diego Díaz** | [@diediazp](https://github.com/diediazp) | Aseguramiento de calidad, infraestructura y documentación | Scrum Master y equipo de desarrollo |
+
+**Isabella** hizo el levantamiento con usuarios, definió la arquitectura y el modelo de datos, y programó los módulos del sistema (backend y frontend). También priorizó el backlog y grabó los manuales en video.
+
+**Diego** se encargó de la calidad del producto: probó y corrigió cada módulo, escribió el plan y las pruebas automatizadas, y armó la integración continua, la revisión de seguridad y Docker. También hizo los diagramas UML, los requisitos no funcionales y la organización de los entregables.
+
+### Cómo trabajamos
+
+Gran parte del sistema se hizo **en pareja**: Isabella programaba un módulo y Diego lo probaba, corregía los errores que encontraba y hacía el commit de esas correcciones. Por eso el historial de Git no muestra el reparto completo: muchos commits de Diego son pruebas y correcciones de módulos programados por Isabella, y la tabla siguiente registra quién hizo qué.
+
+### Aporte por integrante
+
+| Área | Isabella | Diego |
+|---|---|---|
+| Levantamiento: entrevista al casino, encuesta y consulta a la nutricionista | ✔ Lo hizo | — |
+| Documento de alcance y Guía 1.5 | Redactó el contenido | Revisó y dio formato |
+| Product Vision y Product Backlog | ✔ Lo hizo (Product Owner) | — |
+| Sprint Backlog, Sprint Reviews y retrospectivas | Participó | Registró las actas (Scrum Master) |
+| Definition of Done y requisitos no funcionales | — | ✔ Lo hizo |
+| Arquitectura e identidad visual | ✔ Lo hizo | — |
+| Modelo de datos | Lo diseñó | Hizo el diagrama ER y lo validó |
+| Migraciones y datos de prueba | Escribió las migraciones | Preparó los datos de prueba |
+| Diagramas UML | — | ✔ Lo hizo |
+| Backend: autenticación JWT y roles | ✔ Lo hizo | — |
+| Backend: Microsoft Entra ID, menú, jornada, stock, SSE, predicción de demanda y de agotamiento, nutrición y alergias | Programó | Probó y corrigió |
+| Avisos por correo y envío programado | — | ✔ Lo hizo |
+| Frontend: interfaz, panel de gestión, menú público, perfil del estudiante y diseño responsivo | Programó | Probó y corrigió |
+| Términos y política de privacidad | — | ✔ Lo hizo |
+| Plan de pruebas e informe de resultados | — | ✔ Lo hizo |
+| Pruebas automatizadas (unitarias, integración, E2E y rendimiento) | Apoyó en sus módulos | Las lideró |
+| Integración continua, CodeQL y Dependabot | Configuró | Probó y corrigió |
+| Docker | — | ✔ Lo hizo |
+| Despliegue en Render y validación con usuarios | En pareja | En pareja |
+| Manual técnico | ✔ Lo hizo | — |
+| Manuales de usuario y videos | ✔ Lo hizo | — |
+| Informes de Fase 2 y Fase 3 | Redactó | Redactó |
+| Presentaciones y video de simulación | En pareja | En pareja |
+| Organización del repositorio y entregables | — | ✔ Lo hizo |
 
 ## Componente de innovación
 
@@ -28,6 +65,8 @@ La idea inicial era que los estudiantes pudieran consultar el menú desde el cel
 | **Disponibilidad real en tiempo real** | La planificación mensual no refleja lo que pasa durante el día (confirmado en la entrevista con la encargada del casino). | Cada venta en caja descuenta el stock exacto, y el menú público se actualiza al instante (SSE) mostrando lo que queda y lo agotado. |
 | **Personalización por alergias** | Los estudiantes confían poco en la información de alérgenos (2,23/5 en la encuesta, n=31). | El estudiante marca sus alergias y el menú le avisa en los platos que las contienen. La información nutricional se calcula desde los ingredientes y nunca se inventa: si falta un dato, se muestra "No disponible". |
 | **Diseño preparado para el concesionario** | El casino lo opera Campomar Ltda., no DUOC, así que no hay acceso garantizado a sus datos de caja. | El modelo distingue el origen de cada venta (real, importada o simulada) y funciona en los tres escenarios (A, B o C) sin rediseñarse. |
+
+Detalle completo en [07_Componente_Innovacion_Casino_DUOC.md](./FASE%203/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/07_Componente_Innovacion_Casino_DUOC.md).
 
 **Alcance de la innovación:** la predicción es estadística (promedio ponderado con corrección por agotamientos), no aprendizaje automático. Además, hoy se valida con datos de venta simulados (escenario C). Con datos reales de Campomar (escenarios A o B) solo cambia la fuente de datos.
 
