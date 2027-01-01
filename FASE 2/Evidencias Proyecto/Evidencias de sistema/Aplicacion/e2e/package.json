@@ -11,9 +11,9 @@
     "formato:revisar": "prettier --check \"pruebas/**/*.js\" \"soporte/**/*.js\" \"*.{js,json}\""
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.65.1",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "pg": "^8.23.1",
-    "prettier": "3.10.1"
+    "prettier": "3.10.3"
   }
 }
